@@ -1,0 +1,31 @@
+# 工作流的名称
+name: 冒烟测试
+
+# 触发条件：当把代码推送到main分支时，自动运行这个工作流
+on:
+  push:
+    branches: [ main ]
+
+# 定义要执行的任务
+jobs:
+  test:
+    # 运行环境：用Ubuntu系统
+    runs-on: ubuntu-latest
+
+    # 任务的步骤
+    steps:
+      # 1. 拉取你GitHub仓库里的代码
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      # 2. 安装JDK
+      - name: 配置JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: maven # 缓存Maven依赖，下次运行更快
+
+      # 3. 运行Maven test命令（也就是实验要求的冒烟测试）
+      - name: 运行单元测试
+        run: mvn test
