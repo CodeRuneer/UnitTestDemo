@@ -1,0 +1,9 @@
+package org.apache.commons.csv;
+
+import org.junit.runner.RunWith;
+import org.junit.runners.Suite;
+
+@RunWith(Suite.class)
+@Suite.SuiteClasses({CSVPrinterTest.class})
+public class AllTests {
+}
